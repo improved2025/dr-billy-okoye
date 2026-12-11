@@ -66,6 +66,16 @@ export const BOOK = {
   // Optional short excerpt. The section stays hidden while empty.
   excerpt: [] as string[],
 
+  // Launch event. RSVPs go to Evite. Set time/venue to show them; leave null to hide.
+  launch: {
+    rsvpUrl: "https://evite.me/ZhDc1WxqZB",
+    title: "The Book Launch",
+    dateLabel: "Sunday, February 7, 2027",
+    time: null as string | null, // e.g. "4:00 PM to 7:00 PM"
+    venue: null as string | null, // e.g. "The Hotel Name"
+    city: null as string | null, // e.g. "Largo, Maryland"
+  },
+
   authorBio: [
     "Dr. Billy Okoye is the Principal Broker and Owner of Sold 100 Real Estate Inc. and has worked in real estate since 2004. His companies span brokerage, property management, construction, and solar energy.",
     "He serves as Vice Chair of the Prince George's County Planning Board (M-NCPPC) and as an Honorary Commander at Joint Base Anacostia-Bolling.",

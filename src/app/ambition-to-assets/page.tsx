@@ -3,6 +3,7 @@ import Link from "next/link";
 import Reveal from "@/components/ui/Reveal";
 import { BOOK } from "@/lib/book";
 import { Countdown, PrimaryCTA, FormatCards } from "@/components/book/BookLaunch";
+import { InviteBar, InviteSection, InviteModal } from "@/components/book/LaunchInvite";
 
 const GOLD = "#C9A24D";
 
@@ -32,6 +33,8 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 export default function BookPage() {
   return (
     <main className="text-white overflow-hidden">
+      <InviteBar />
+
       {/* HERO */}
       <section className="relative px-6 md:px-14 lg:px-20 pt-20 md:pt-28 pb-24 md:pb-32">
         <div className="pointer-events-none absolute right-[-10%] top-[-10%] h-[720px] w-[720px] rounded-full bg-[radial-gradient(circle,rgba(201,162,77,0.16),transparent_62%)]" />
@@ -60,10 +63,10 @@ export default function BookPage() {
               <div className="mt-10 flex flex-wrap items-center gap-4">
                 <PrimaryCTA releaseISO={BOOK.releaseISO} />
                 <a
-                  href="#about-the-book"
-                  className="rounded-full border border-white/15 px-10 py-5 uppercase tracking-[0.26em] text-[11px] text-white/80 hover:border-[#C9A24D]/35 hover:bg-white/[0.03] transition"
+                  href="#launch"
+                  className="rounded-full border border-[#C9A24D]/60 px-10 py-5 uppercase tracking-[0.26em] text-[11px] text-[#C9A24D] hover:bg-[#C9A24D]/10 transition"
                 >
-                  About the Book
+                  RSVP for the Launch
                 </a>
               </div>
 
@@ -138,6 +141,9 @@ export default function BookPage() {
           ))}
         </div>
       </section>
+
+      {/* LAUNCH INVITATION */}
+      <InviteSection />
 
       {/* EXCERPT (hidden until provided) */}
       {BOOK.excerpt.length > 0 && (
@@ -254,6 +260,7 @@ export default function BookPage() {
           </div>
         </Reveal>
       </section>
+      <InviteModal />
     </main>
   );
 }
